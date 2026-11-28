@@ -1,62 +1,47 @@
-import React from 'react'
-import { data } from "../data/data.js";
-const Work = () => {
-    const project = data;
+import { useEffect } from 'react';
+import { FiChevronDown, FiGithub } from 'react-icons/fi';
+import { projects } from '../data/data';
+
+export default function Work() {
+  useEffect(() => {
+    function openLinkedProject() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      const details = target?.matches('.project') && target.querySelector('details');
+      if (details) details.open = true;
+    }
+
+    openLinkedProject();
+    window.addEventListener('hashchange', openLinkedProject);
+    return () => window.removeEventListener('hashchange', openLinkedProject);
+  }, []);
+
   return (
-    <div name='work' className='w-full md:h-screen pt-24 sm:pt-24  text-[#FC5C29] bg-[#2C2623]'>
-    <div className='max-w-[1000px] mx-auto p-4 flex flex-col justify-center w-full h-full'>
-      <div className='pb-0'>
-        <p className='text-4xl font-bold inline border-b-4 text-[#FC5C29] border-[#f39a7c]'>
-          Work
-        </p>
-        <p className='py-6'> // Check out some of my recent work</p>
+    <section className="shell section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Featured projects</h2>
+      <div className="project-grid">
+        {projects.map(({ id, title, category, problem, methodology, tools, workflow, repository, results }) => (
+          <article className="project" id={id} key={id} tabIndex={-1}>
+            <p className="eyebrow">{category}</p>
+            <h3>{title}</h3>
+            <p className="problem">{problem}</p>
+            <ul className="tags" aria-label="Technologies">
+              {tools.map(tool => <li key={tool}>{tool}</li>)}
+            </ul>
+            {workflow && (
+              <ol className="workflow" aria-label="Classification workflow">
+                {workflow.map(step => <li key={step}>{step}</li>)}
+              </ol>
+            )}
+            <details>
+              <summary>Project details <FiChevronDown aria-hidden="true" /></summary>
+              <h4>Methodology</h4>
+              <p>{methodology}</p>
+              {results && <><h4>Results</h4><p>{results}</p></>}
+            </details>
+            {repository && <a className="project-repository" href={repository.url}><FiGithub aria-hidden="true" /> {repository.label}</a>}
+          </article>
+        ))}
       </div>
-
-{/* container for projects */}
-<div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-        
-        {/* Gird Item */}
-        {project.map((item, index) => (
-<div
-  key={index}
-  style={{ backgroundImage: `url(${item.image})` }}
-  className="shadow-lg shadow-[#040c16] group container rounded-md 
-            flex justify-center text-center items-center mx-auto content-div "
->
-  {/* Hover effect for images */}
-  <div className="opacity-0 group-hover:opacity-100 ">
-    <span className="text-2xl font bold text-white tracking-wider ">
-      {item.name}
-    </span>
-    <div className="pt-8 text-center ">
-      {/* eslint-disable-next-line */}
-      <a href={item.github} target="_blank">
-        <button
-          className="text-center rounded-lg px-4 py-3 m-2
-                     bg-white text-gray-700 font-bold text-lg"
-        >
-          Code
-        </button>
-      </a>
-      {/* eslint-disable-next-line */}
-      <a href={item.live} target="_blank">
-        <button
-          className="text-center rounded-lg px-4 py-3 m-2
-                     bg-white text-gray-700 font-bold text-lg"
-        >
-          Live
-        </button>
-      </a>
-    </div>
-  </div>
-</div>
-))}
-
-
-</div>
-    </div>
-  </div>
-  )
+    </section>
+  );
 }
-
-export default Work

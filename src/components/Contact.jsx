@@ -1,41 +1,19 @@
-import React, { useRef } from 'react';
-import emailjs from '@emailjs/browser';
-import Swal from 'sweetalert2';
-const Contact = () => {
-    const form = useRef();
+import { FiGithub, FiMail } from 'react-icons/fi';
+import { email, github } from '../data/data';
 
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs.sendForm('service_7hg70qr', 'template_zfuruws', form.current, 'qWjEaFbmcJzahAZty')
-      .then((result) => {
-          console.log(result.text);
-          console.log("message sent")
-          Swal.fire({
-            title: 'Email Sent',
-            text: 'Your message has been successfully sent!',
-            icon: 'success',
-            confirmButtonText: 'OK'
-          });
-              
-      }, (error) => {
-          console.log(error.text);
-      });
-  };
+export default function Contact() {
   return (
-    <div name='contact' className='w-full min-h-screen pt-32 bg-[#2C2623] flex justify-center items-center p-4'>
-      <form ref={form} onSubmit={sendEmail}  className='flex flex-col max-w-[600px] w-full'>
-        <div className='pb-8'>
-          <p className='text-4xl font-bold inline border-b-4 border-[#fa9f80] text-[#FC5C29]'>Contact</p>
-          <p className='text-[#FC5C29] py-4'>// Submit the form below or shoot me an email - vutukuri.kumar192st.niituniversity.in</p>
+    <section id="contact" className="section contact dark" aria-labelledby="contact-title">
+      <div className="shell contact-layout">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p>Get in touch about data science and machine learning opportunities.</p>
         </div>
-        <input className='bg-[#FC5C29] p-2 placeholder-[#2C2623]' type="text" placeholder='Name' name='user_name' />
-        <input className='my-4 p-2 bg-[#FC5C29] placeholder-[#2C2623]' type="email" placeholder='Email' name='user_email' />
-        <textarea className='bg-[#FC5C29] p-2 placeholder-[#2C2623]' name="message" rows="10" placeholder='Message'></textarea>
-        <button className='text-[#FC5C29] hover:text-[#2C2623] border-2 border-[#FC5C29] hover:bg-[#FC5C29] hover:border-[#FC5C29] px-4 py-3 my-8 mx-auto flex items-center'>Send Message</button>
-      </form>
-    </div>
+        <div className="actions">
+          <a className="button primary" href={`mailto:${email}`}><FiMail aria-hidden="true" /> {email}</a>
+          <a className="button secondary" href={github}><FiGithub aria-hidden="true" /> GitHub</a>
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default Contact;
+}

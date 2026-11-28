@@ -1,39 +1,44 @@
-import React from 'react';
-import { HiArrowNarrowRight } from 'react-icons/hi';
-import img1 from '../assets/img1.jpg';
-import { Link } from 'react-scroll';
-const Home = () => {
+import { FiBarChart2, FiCode, FiDownload, FiGithub, FiLayers, FiMapPin } from 'react-icons/fi';
+import { github, projects } from '../data/data';
+
+const icons = [FiLayers, FiBarChart2, FiCode];
+
+export default function Home({ cvUrl }) {
   return (
-    <div name="home" className="w-full z-10 h-screen pt-24 sm:pt-48 bg-[#2C2623]">
-      <div className="max-w-[2000px]  mx-auto px-8 flex flex-col justify-center h-full items-center sm:flex-row sm:items-start sm:text-left">
-        <div className="w-48 h-48 sm:w-64 ml-1 sm:ml-24 sm:h-64 rounded-full overflow-hidden">
-          <img src={img1} alt="img1" className="w-full h-full object-cover" />
-        </div>
-        <div className="ml-4 sm:ml-12">
-          <p className="text-[#FC5C29]">Hi, my name is</p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#FC5C29]">
-            SIFEN TESFA
-          </h1>
-          <h2 className="text-4xl sm:text-4xl font-bold text-[#FC5C29]">
-            I'm a Front-End Web Developer.
-          </h2>
-          <p className="text-[#f48b68]  py-4 max-w-[700px]">
-            I’m a front-end web developer specializing in building (and occasionally designing) exceptional digital experiences. Currently, I’m focused on building responsive front-end web applications.
-          </p>
-          <div>
-            <button className="text-[#f48b68] hover:text-[#2C2623] group border-2 px-6 py-3 my-2 flex items-center hover:bg-[#FC5C29] hover:border-[#2C2623] border-[#f48b68]">
-              <Link  to="work"  smooth={true}  duration={500} >
-              View Work
-        </Link>
-              <span className="group-hover:rotate-90 duration-300">
-                <HiArrowNarrowRight className="ml-3 " />
-              </span>
-            </button>
+    <section className="hero" id="home" aria-labelledby="home-title">
+      <div className="shell hero-layout">
+        <div className="hero-copy">
+          <p className="eyebrow location"><FiMapPin aria-hidden="true" /> Messina, Italy</p>
+          <h1 id="home-title">Sifen Tesfa Tusguri</h1>
+          <p className="hero-role">Data Scientist <span>|</span> Machine Learning</p>
+          <p className="hero-lead">Turning complex data into meaningful insights and intelligent solutions.</p>
+          <p className="hero-description">I am an MSc Data Science student with a background in software engineering, specializing in machine learning, computer vision, statistical analysis and data-driven applications.</p>
+          <div className="actions">
+            <a className="button primary" href="#projects">Explore My Projects</a>
+            <a className="button secondary" href={cvUrl} download><FiDownload aria-hidden="true" /> Download CV</a>
+            <a className="button text-button" href={github}><FiGithub aria-hidden="true" /> GitHub</a>
           </div>
         </div>
+        <aside className="expertise dark" aria-labelledby="expertise-title">
+          <h2 className="eyebrow" id="expertise-title">Areas of expertise</h2>
+          <ul>
+            {projects.map(({ id, expertise, preview }, index) => {
+              const Icon = icons[index];
+              return (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={() => {
+                    const details = document.getElementById(id)?.querySelector('details');
+                    if (details) details.open = true;
+                  }}>
+                    <Icon aria-hidden="true" />
+                    <span><strong>{expertise}</strong><small>{preview}</small></span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Home;
+}
