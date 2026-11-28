@@ -1,0 +1,68 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1895 >>
+stream
+0.84 0.90 0.86 RG 54 703 m 541 703 l S
+0.08 0.18 0.15 rg
+BT /F2 27 Tf 54 771 Td (Sifen Tesfa Tusguri) Tj ET
+BT /F2 13 Tf 54 746 Td (Data Scientist | Machine Learning) Tj ET
+BT /F1 10 Tf 54 724 Td (Messina, Italy  |  sifentt@gmail.com  |  github.com/SifenTesfa) Tj ET
+BT /F2 13 Tf 54 678 Td (Education) Tj ET
+BT /F2 11 Tf 54 657 Td (MSc Data Science) Tj ET
+BT /F1 10 Tf 54 641 Td (University of Messina | 2025ñPresent) Tj ET
+BT /F2 11 Tf 54 621 Td (BSc Computer Science and Engineering) Tj ET
+BT /F1 10 Tf 54 605 Td (Adama Science and Technology University | 2022ñ2025) Tj ET
+BT /F2 13 Tf 54 571 Td (Professional experience) Tj ET
+BT /F2 11 Tf 54 550 Td (Software Developer) Tj ET
+BT /F1 10 Tf 54 534 Td (Geda Software Company | 2022ñ2026) Tj ET
+BT /F2 11 Tf 54 514 Td (Software Developer Intern) Tj ET
+BT /F1 10 Tf 54 498 Td (Hahucloud | 2024) Tj ET
+BT /F2 11 Tf 54 478 Td (Web Application Developer Intern) Tj ET
+BT /F1 10 Tf 54 462 Td (Oromia International Bank | 2023) Tj ET
+BT /F2 13 Tf 54 428 Td (Featured projects) Tj ET
+BT /F2 11 Tf 54 407 Td (Pneumonia Detection from Chest X-Ray Images) Tj ET
+BT /F1 10 Tf 54 391 Td (Chest X-ray image classification using Python, TensorFlow, and a CNN.) Tj ET
+BT /F2 11 Tf 54 371 Td (Statistical Analysis of Anorexia Treatment Outcomes) Tj ET
+BT /F1 10 Tf 54 355 Td (Statistical analysis and regression in R on a dataset of 72 patients.) Tj ET
+BT /F2 11 Tf 54 335 Td (Smart Hydroponics and Plant Disease Detection) Tj ET
+BT /F1 10 Tf 54 319 Td (IoT and image classification with Raspberry Pi, TensorFlow, and MongoDB.) Tj ET
+BT /F2 13 Tf 54 285 Td (Technical skills) Tj ET
+BT /F1 10 Tf 54 264 Td (Python, R, SQL, PySpark, TensorFlow, CNNs, supervised learning, statistical analysis,) Tj ET
+BT /F1 10 Tf 54 248 Td (linear regression, data visualization, MongoDB, MySQL, React, Node.js, Laravel,) Tj ET
+BT /F1 10 Tf 54 232 Td (REST APIs, and Git.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Title (Sifen Tesfa Tusguri - Curriculum Vitae) /Author (Sifen Tesfa Tusguri) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+0000002402 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+2501
+%%EOF
